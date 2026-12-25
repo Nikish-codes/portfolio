@@ -43,10 +43,27 @@
     <a class="btn" href="mailto:notnikish@gmail.com">Email me</a>
     <a class="btn line" href="#work">See my work</a>
   </p>
-  <div class="stage">
-    <img class="screen" src="img/portal-home.webp" width="2000" height="1250" alt="Home page of the Woxsen Student Council portal on a laptop screen" fetchpriority="high">
-    <img class="phone left" src="img/portal-menu-phone.webp" width="640" height="1385" alt="The daily mess menu on a phone">
-    <img class="phone right" src="img/portal-clubs-phone.webp" width="640" height="1385" alt="The clubs page on a phone">
+  <div class="stage" role="group" aria-label="Three products I built, with the code behind them">
+    <div class="code rust" aria-hidden="true"><b>lalia / audio.rs</b><pre><i>pub struct</i> Capture {
+  stop: Arc&lt;AtomicBool&gt;,
+  <i>pub</i> level: Level,
+}
+
+<i>impl</i> Capture {
+  <i>pub fn</i> <u>stop</u>(&amp;<i>self</i>) {
+    <i>self</i>.stop.store(<s>true</s>, …);
+  }
+}</pre></div>
+    <div class="code ts" aria-hidden="true"><b>portal / oval-menu.ts</b><pre>{
+  id: <s>"breakfast"</s>,
+  label: <s>"Breakfast"</s>,
+  time: <s>"7:00–9:45 AM"</s>,
+  startMinute: <u>7</u> * <u>60</u>,
+  endMinute: <u>9</u> * <u>60</u> + <u>45</u>,
+},</pre></div>
+    <img class="screen" src="img/chartreel.webp" width="1440" height="900" alt="ChartReel, a web app that turns a spreadsheet into an animated chart video" fetchpriority="high">
+    <img class="desk" src="img/lalia.webp" width="1024" height="684" alt="Lalia, a dictation app for Windows and Linux">
+    <img class="phone" src="img/portal-menu-phone.webp" width="640" height="1385" alt="The Student Council portal’s daily menu on a phone">
   </div>
 </section>
 
@@ -96,6 +113,7 @@
     <div><dt>Daily mess menu</dt><dd>The food committee uploads one spreadsheet. Every day is approved before it goes live.</dd></div>
     <div><dt>Live sport</dt><dd>Match scores update on phones and on the big screen at the ground.</dd></div>
   </dl>
+  <img class="shot" src="img/portal-home.webp" width="2000" height="1250" loading="lazy" alt="Home page of the Student Council portal">
 </section>
 
 <section class="tools" aria-labelledby="tools-h">
