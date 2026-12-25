@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadbook | CRM demo by Nikish Bishnoi</title>
+<meta name="description" content="A working CRM demo with a sales pipeline, contacts and follow-ups. Uses sample data and saves only in your browser.">
+<link rel="canonical" href="https://nikish-codes.github.io/portfolio/crm/">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--pine:#0e3b2e;--pine2:#1c5a47;--ink:#14211c;--soft:#51625a;--bg:#e8efeb;--col:#dbe5e0;--rule:#cfdbd5;--warn:#ffe3a1;--late:#ffd0c7;--ok:#c6ebd6}
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.45 Archivo,Arial,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:190px 1fr;height:100dvh;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e39a00;outline-offset:2px}
+aside{background:var(--pine);color:#dcebe5;padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+aside h1{font-size:21px;font-weight:800;color:#fff;padding:0 10px 16px;letter-spacing:-.01em}
+aside button{background:none;border:0;text-align:left;padding:10px;border-radius:7px;display:flex;justify-content:space-between;font-weight:550}
+aside button:hover{background:#ffffff14}
+aside button[aria-current]{background:var(--pine2);color:#fff}
+aside footer{margin-top:auto;padding:10px;font-size:14px;line-height:1.4}
+aside a{color:#fff}
+main{display:flex;flex-direction:column;min-width:0;min-height:0;padding:20px 22px 0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.bar h2{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.sum{color:var(--soft);margin-right:auto}
+.bar input{width:180px}
+input,select,textarea{background:#fff;border:1px solid #9fb1a8;border-radius:7px;padding:9px 11px;width:100%}
+.b{background:#fff;border:1px solid #9fb1a8;border-radius:7px;padding:9px 14px;font-weight:600}
+.b:hover{border-color:var(--pine)}
+.b.go{background:var(--pine);border-color:var(--pine);color:#fff}
+.b.go:hover{background:var(--pine2)}
+.b.del{color:#9b2513;margin-right:auto}
+#view{flex:1;min-height:0;overflow:auto;margin-top:18px;padding-bottom:20px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(164px,1fr));gap:12px;height:100%}
+.col{background:var(--col);border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;gap:9px;min-height:0;overflow-y:auto}
+.col.over{box-shadow:inset 0 0 0 3px var(--pine2)}
+.col h3{font-size:16px;font-weight:750;display:flex;justify-content:space-between;padding:0 4px}
+.col h3 span{font-weight:500;color:var(--soft)}
+.card{background:#fff;border:0;border-radius:8px;padding:12px;text-align:left;box-shadow:0 1px 2px #0e3b2e2e;width:100%;flex:none}
+.card:hover{box-shadow:0 0 0 2px var(--pine2)}
+.card b,.card small,.card span{display:block}
+.card b{font-weight:700}
+.card span{color:var(--soft);font-size:15px}
+.card small{font-size:15px;font-weight:650;margin-top:5px}
+.tag{display:inline-block!important;font-size:14px!important;font-weight:650;border-radius:5px;padding:2px 8px;margin-top:8px;background:var(--warn);color:#503700!important}
+.tag.late{background:var(--late);color:#7a1b0b!important}.tag.ok{background:var(--ok);color:#0d4a30!important}.tag.plain{background:#e5ebe8;color:#3f4f48!important}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule)}
+th{font-size:15px;color:var(--soft);font-weight:600}
+td .tag{margin:0}
+td button{background:none;border:0;padding:4px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fu{display:grid;gap:9px;max-width:760px;padding:0;list-style:none}
+.fu li{background:#fff;border-radius:9px;padding:14px 16px;display:flex;align-items:center;gap:16px}
+.fu div{flex:1}.fu .tag{margin:0}
+.none{padding:40px;text-align:center;color:var(--soft)}
+dialog{margin:auto;border:0;border-radius:14px;padding:24px;width:min(480px,94vw);color:inherit}
+dialog::backdrop{background:#0b2019a6}
+dialog h2{font-size:22px;font-weight:800;margin-bottom:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{font-weight:600;font-size:15px}label>*{margin-top:4px;font-weight:400;font-size:16px}
+.w{grid-column:1/-1}
+.acts{display:flex;justify-content:flex-end;gap:9px;margin-top:4px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+body{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+aside{flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px}aside h1{padding:0 8px 0 0;font-size:18px}aside button{gap:7px;white-space:nowrap}aside footer{display:none}
+main{padding:16px 14px 0}.sum{width:100%;order:1}.bar input{order:2;flex:1;width:auto}.bar h2{margin-right:auto}
+.board{grid-template-columns:repeat(4,78vw)}
+.opt{display:none}
+}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Leadbook demo</h1>
+  <button data-v="pipeline">Pipeline</button>
+  <button data-v="contacts">Contacts</button>
+  <button data-v="followups">Follow-ups <span id="due"></span></button>
+  <footer>Demo with sample data, saved only in this browser. Built by <a href="../">Nikish Bishnoi</a>.</footer>
+</aside>
+<main>
+  <div class="bar">
+    <h2 id="title"></h2><p class="sum" id="sum" aria-live="polite"></p>
+    <input id="q" type="search" placeholder="Search leads" aria-label="Search leads">
+    <button class="b opt" id="csv">Export</button>
+    <button class="b go" id="add">Add lead</button>
+  </div>
+  <div id="view"></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt"></h2>
+  <form id="f" method="dialog">
+    <label class="w">Business<input name="name" required maxlength="80"></label>
+    <label class="w">What they need<input name="need" maxlength="100"></label>
+    <label>Phone<input name="phone" type="tel" maxlength="20"></label>
+    <label>Value (₹)<input name="value" type="number" min="0" max="99999999" step="1"></label>
+    <label>Stage<select name="stage"></select></label>
+    <label>Follow up on<input name="due" type="date"></label>
+    <label class="w">Notes<textarea name="note" rows="3" maxlength="600"></textarea></label>
+    <div class="acts w"><button type="button" class="b del" id="del">Delete</button><button type="button" class="b" id="cancel">Cancel</button><button class="b go">Save lead</button></div>
+  </form>
+</dialog>
+<script>
+const STAGES=['New','Contacted','Proposal','Won'],KEY='leadbook-demo-1',$=i=>document.getElementById(i);
+const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const sample=()=>[
+['Kavya Interiors','Website redesign',45000,'New',0,'Wants to show project photos by room.'],
+['Metro Tiles','Stock dashboard',80000,'New',2,''],
+['Anand Travels','Booking app',120000,'New',null,'Runs six buses. Asked about seat selection.'],
+['Sunrise Clinic','Appointment system',65000,'Contacted',-1,'Call after 5 PM.'],
+['Bluepeak Gym','Member app',90000,'Contacted',3,''],
+['Orchid Foods','Order tracker',60000,'Proposal',1,'Ask about delivery zones.'],
+['Rao Motors','Service reminders',35000,'Proposal',4,''],
+['Lakeview School','Fee portal',90000,'Won',null,'Paid in full.'],
+['Nila Textiles','Inventory tool',75000,'Won',6,'Training session for staff.']
+].map(([name,need,value,stage,d,note],i)=>({id:'s'+i,name,need,value,stage,due:d===null?'':iso(d),note,phone:'00000 0000'+i}));
+let leads,view='pipeline',editing=null;
+try{leads=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!Array.isArray(leads))leads=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(leads))}catch{}};
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const tag=l=>{if(!l.due)return null;const n=Math.round((new Date(l.due)-new Date(iso(0)))/864e5);
+ return el('span','tag '+(n<0?'late':n>1?'plain':''),n<0?`${-n} day${n<-1?'s':''} late`:n==0?'Today':n==1?'Tomorrow':new Date(l.due+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}))};
+const found=()=>{const q=$('q').value.trim().toLowerCase();return leads.filter(l=>!q||[l.name,l.need,l.phone,l.note].join(' ').toLowerCase().includes(q))};
+function draw(){
+ const L=found(),v=$('view');v.replaceChildren();
+ document.querySelectorAll('aside button').forEach(b=>b.dataset.v==view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('due').textContent=leads.filter(l=>l.due&&l.due<=iso(0)).length||'';
+ $('title').textContent={pipeline:'Pipeline',contacts:'Contacts',followups:'Follow-ups'}[view];
+ const open=L.filter(l=>l.stage!='Won').reduce((a,l)=>a+Number(l.value||0),0);
+ $('sum').textContent=`${L.length} lead${L.length==1?'':'s'}, ${money(open)} open`;
+ if(view=='pipeline'){
+  const b=el('div','board');
+  for(const s of STAGES){const c=el('section','col'),A=L.filter(l=>l.stage==s),h=el('h3','',s);c.dataset.stage=s;h.append(el('span','',A.length));c.append(h);
+   for(const l of A){const k=el('button','card');k.draggable=true;k.dataset.id=l.id;k.append(el('b','',l.name),el('span','',l.need),el('small','',money(l.value)));const t=tag(l);if(t)k.append(t);
+    k.onclick=()=>edit(l);k.ondragstart=e=>e.dataTransfer.setData('text/plain',l.id);c.append(k)}
+   c.ondragover=e=>{e.preventDefault();c.classList.add('over')};c.ondragleave=()=>c.classList.remove('over');
+   c.ondrop=e=>{e.preventDefault();const l=leads.find(x=>x.id==e.dataTransfer.getData('text/plain'));if(l){l.stage=s;save()}draw()};
+   b.append(c)}
+  v.append(b);return}
+ const F=view=='followups'?L.filter(l=>l.due).sort((a,b)=>a.due.localeCompare(b.due)):[...L].sort((a,b)=>a.name.localeCompare(b.name));
+ if(!F.length){v.append(el('p','none',$('q').value?'No leads match your search.':view=='followups'?'No follow-ups left. Set a date on any lead to see it here.':'No leads yet. Add your first one.'));return}
+ if(view=='followups'){const u=el('ul','fu');for(const l of F){const i=el('li'),d=el('div'),b=el('button','b','Mark done');d.append(el('b','',l.name),el('p','',l.note||l.need));b.setAttribute('aria-label','Mark follow-up done for '+l.name);b.onclick=()=>{l.due='';save();draw()};i.append(tag(l),d,b);u.append(i)}v.append(u);return}
+ const t=el('table'),r=t.createTHead().insertRow();for(const [x,c] of [['Business'],['Needs','opt'],['Phone','opt'],['Stage'],['Value']])r.append(Object.assign(el('th',c,x),{scope:'col'}));
+ const B=t.createTBody();for(const l of F){const w=B.insertRow(),n=el('button','',l.name);n.onclick=()=>edit(l);w.insertCell().append(n);for(const x of [l.need,l.phone]){const c=w.insertCell();c.className='opt';c.textContent=x}w.insertCell().append(el('span','tag '+(l.stage=='Won'?'ok':'plain'),l.stage));w.insertCell().textContent=money(l.value)}v.append(t)}
+const f=$('f');STAGES.forEach(s=>f.stage.append(new Option(s)));
+function edit(l){editing=l||null;f.reset();$('dt').textContent=l?l.name:'Add lead';$('del').hidden=!l;if(l)for(const k of ['name','need','phone','value','stage','due','note'])f.elements[k].value=l[k]??'';$('dlg').showModal();f.elements.name.focus()}
+f.onsubmit=()=>{const d=Object.fromEntries(new FormData(f));d.name=d.name.trim()||'Untitled';d.value=Number(d.value)||0;if(editing)Object.assign(editing,d);else leads.unshift({id:'l'+Date.now(),...d});save();draw()};
+$('cancel').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{if(confirm(`Delete ${editing.name}? This can't be undone.`)){leads=leads.filter(l=>l!==editing);save();$('dlg').close();draw()}};
+$('add').onclick=()=>edit();$('q').oninput=draw;
+document.querySelectorAll('aside button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+$('csv').onclick=()=>{const c=x=>{let s=String(x??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const K=['name','need','phone','value','stage','due','note'];
+ const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[K,...leads.map(l=>K.map(k=>l[k]))].map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv'}));a.download='leadbook.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+draw();
+</script>
+</body>
+</html>

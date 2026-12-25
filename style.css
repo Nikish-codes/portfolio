@@ -39,7 +39,8 @@ p{text-wrap:pretty}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
 .stage{position:relative;max-width:1300px;aspect-ratio:1300/640;margin:clamp(40px,4vw,56px) auto 0;container-type:inline-size;text-align:left}
 .stage>*{position:absolute}
-.screen{left:20.8%;top:0;width:58.4%;border-radius:12px;box-shadow:0 30px 60px -24px #1b1c2099}
+.screen{left:20.8%;top:0;width:58.4%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #1b1c2026,0 30px 60px -20px #1b1c20b3}
+.screen img{width:100%}
 .desk{left:2.5%;top:51.5%;width:29.5%;border-radius:10px;box-shadow:0 24px 44px -16px #1b1c20aa}
 .phone{left:82%;top:36%;width:15.2%;border-radius:clamp(12px,1.9vw,24px);border:clamp(3px,.4vw,5px) solid #34363d;box-shadow:0 26px 44px -16px #1b1c20aa;background:#0c0c0a}
 .code{overflow:hidden;border-radius:10px;font-size:1.02cqw;box-shadow:0 24px 44px -20px #1b1c2099}
